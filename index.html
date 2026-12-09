@@ -94,6 +94,14 @@
             <option value="income">Income</option>
             <option value="expense">Expenses</option>
           </select>
+
+          <!-- Sort Transactions -->
+          <select id="sortBy">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="highToLow">High To Low</option>
+            <option value="lowToHigh">Low To High</option>
+          </select>
         </div>
 
         <div id="transactionList">
@@ -141,5 +149,7 @@
     </main>
 
     <script type="module" src="app.js"></script>
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   </body>
 </html>

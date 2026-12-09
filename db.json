@@ -2,19 +2,83 @@
   "transactions": [
     {
       "id": "1",
-      "title": "Groceries",
-      "amount": 1400,
-      "type": "expense",
-      "category": "Food",
-      "date": "2026-12-09"
-    },
-    {
-      "id": "2",
       "title": "Monthly Salary",
-      "amount": 35000,
+      "amount": 45000,
       "type": "income",
       "category": "Salary",
       "date": "2026-12-01"
+    },
+    {
+      "id": "2",
+      "title": "Grocery Shopping",
+      "amount": 2500,
+      "type": "expense",
+      "category": "Food",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "3",
+      "title": "Electricity Bill",
+      "amount": 1800,
+      "type": "expense",
+      "category": "Bills",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "4",
+      "title": "Freelance Project",
+      "amount": 8000,
+      "type": "income",
+      "category": "Freelance",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "5",
+      "title": "Fuel",
+      "amount": 1200,
+      "type": "expense",
+      "category": "Transport",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "6",
+      "title": "Movie Tickets",
+      "amount": 600,
+      "type": "expense",
+      "category": "Entertainment",
+      "date": "2026-12-06"
+    },
+    {
+      "id": "7",
+      "title": "Internet Bill",
+      "amount": 999,
+      "type": "expense",
+      "category": "Bills",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "8",
+      "title": "Restaurant Dinner",
+      "amount": 1500,
+      "type": "expense",
+      "category": "Food",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "9",
+      "title": "Mobile Recharge",
+      "amount": 399,
+      "type": "expense",
+      "category": "Bills",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "10",
+      "title": "Online Shopping",
+      "amount": 3100,
+      "type": "expense",
+      "category": "Shopping",
+      "date": "2026-12-09"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

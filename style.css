@@ -1,12 +1,11 @@
-
 /* =========================
    1. Global Reset
 ========================= */
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 /* =========================
@@ -14,14 +13,14 @@
 ========================= */
 
 :root {
-    --primary: #2563eb;
-    --background: #f1f5f9;
-    --white: #ffffff;
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --income: #16a34a;
-    --expense: #dc2626;
+  --primary: #2563eb;
+  --background: #f1f5f9;
+  --white: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --income: #16a34a;
+  --expense: #dc2626;
 }
 
 /* =========================
@@ -29,45 +28,45 @@
 ========================= */
 
 body {
-    font-family: Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.6;
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
 }
 
 input,
 select,
 button {
-    font: inherit;
+  font: inherit;
 }
 
 input,
 select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    outline: none;
-    background: var(--white);
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--white);
 }
 
 input:focus,
 select:focus {
-    border-color: var(--primary);
+  border-color: var(--primary);
 }
 
 button {
-    padding: 12px 18px;
-    border: none;
-    border-radius: 8px;
-    background: var(--primary);
-    color: var(--white);
-    font-weight: 600;
-    cursor: pointer;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 600;
+  cursor: pointer;
 }
 
 button:hover {
-    background: #1d4ed8;
+  background: #1d4ed8;
 }
 
 /* =========================
@@ -75,19 +74,19 @@ button:hover {
 ========================= */
 
 header {
-    background: var(--white);
-    padding: 24px 8%;
-    border-bottom: 1px solid var(--border);
+  background: var(--white);
+  padding: 24px 8%;
+  border-bottom: 1px solid var(--border);
 }
 
 header h1 {
-    font-size: 26px;
-    color: var(--primary);
+  font-size: 26px;
+  color: var(--primary);
 }
 
 header p {
-    color: var(--muted);
-    font-size: 14px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 /* =========================
@@ -95,18 +94,18 @@ header p {
 ========================= */
 
 main {
-    max-width: 1200px;
-    margin: 35px auto;
-    padding: 0 24px;
+  max-width: 1200px;
+  margin: 35px auto;
+  padding: 0 24px;
 }
 
 section {
-    margin-bottom: 35px;
+  margin-bottom: 35px;
 }
 
 section h2 {
-    font-size: 20px;
-    margin-bottom: 18px;
+  font-size: 20px;
+  margin-bottom: 18px;
 }
 
 /* =========================
@@ -114,36 +113,36 @@ section h2 {
 ========================= */
 
 .summary-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
 .card {
-    background: var(--white);
-    padding: 24px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
+  background: var(--white);
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
 }
 
 .card h3 {
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 500;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .card p {
-    font-size: 26px;
-    font-weight: 700;
-    margin-top: 8px;
+  font-size: 26px;
+  font-weight: 700;
+  margin-top: 8px;
 }
 
 #totalIncome {
-    color: var(--income);
+  color: var(--income);
 }
 
 #totalExpenses {
-    color: var(--expense);
+  color: var(--expense);
 }
 
 /* =========================
@@ -151,13 +150,13 @@ section h2 {
 ========================= */
 
 #transactionForm {
-    background: var(--white);
-    padding: 24px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+  background: var(--white);
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
 }
 
 /* =========================
@@ -165,33 +164,126 @@ section h2 {
 ========================= */
 
 .transaction-controls {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 16px;
-    margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
 }
 
 #transactionList {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    min-height: 100px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 24px;
+  min-height: 100px;
 }
 
+/* Individual Transaction */
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+/* Transaction Information */
+
+.transaction-info {
+  flex: 1;
+}
+
+.transaction-info h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.transaction-info p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.transaction-info span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Transaction Amount and Type */
+
+.transaction-details {
+  text-align: right;
+  min-width: 130px;
+}
+
+.transaction-type {
+  font-size: 12px;
+  text-transform: capitalize;
+  font-weight: 600;
+}
+
+.transaction-amount {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.income {
+  color: var(--income);
+}
+
+.expense {
+  color: var(--expense);
+}
+
+/* Transaction Actions */
+
+.transaction-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.edit-btn:hover {
+  background: #bfdbfe;
+}
+
+.delete-btn {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.delete-btn:hover {
+  background: #fecaca;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px 0;
+  font-size: 14px;
+}
 /* =========================
    9. Analytics
 ========================= */
 
 #analytics {
-    background: var(--white);
-    padding: 24px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
+  background: var(--white);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
 }
 
 #expenseChart {
-    max-height: 350px;
+  max-height: 350px;
 }
 
 /* =========================
@@ -199,48 +291,48 @@ section h2 {
 ========================= */
 
 .modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: rgba(0, 0, 0, 0.5);
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.5);
 
-    align-items: center;
-    justify-content: center;
+  align-items: center;
+  justify-content: center;
 
-    padding: 20px;
+  padding: 20px;
 }
 
 .modal-content {
-    background: var(--white);
-    width: 100%;
-    max-width: 500px;
-    padding: 28px;
-    border-radius: 14px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  background: var(--white);
+  width: 100%;
+  max-width: 500px;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
 }
 
 .modal-content h2 {
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 }
 
 #editForm {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
 }
 
 #editForm button {
-    width: 100%;
+  width: 100%;
 }
 
 #closeModal {
-    background: #e2e8f0;
-    color: var(--text);
+  background: #e2e8f0;
+  color: var(--text);
 }
 
 #closeModal:hover {
-    background: #cbd5e1;
+  background: #cbd5e1;
 }
 
 /* =========================
@@ -248,25 +340,46 @@ section h2 {
 ========================= */
 
 @media (max-width: 700px) {
+  header {
+    padding: 20px 24px;
+  }
 
-    header {
-        padding: 20px 24px;
-    }
+  main {
+    margin: 24px auto;
+    padding: 0 16px;
+  }
 
-    main {
-        margin: 24px auto;
-        padding: 0 16px;
-    }
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
 
-    .summary-cards {
-        grid-template-columns: 1fr;
-    }
+  #transactionForm {
+    grid-template-columns: 1fr;
+  }
 
-    #transactionForm {
-        grid-template-columns: 1fr;
-    }
+  .transaction-controls {
+    grid-template-columns: 1fr;
+  }
+  .transaction-item {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
 
-    .transaction-controls {
-        grid-template-columns: 1fr;
-    }
+  .transaction-info {
+    min-width: 120px;
+  }
+
+  .transaction-details {
+    min-width: auto;
+  }
+
+  .transaction-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .transaction-actions button {
+    flex: 1;
+  }
 }

@@ -7,6 +7,10 @@ import {
   deleteTransaction,
 } from "./api.js";
 
+// Store the Chart.js instance
+let expenseChart = null;
+
+let transactions = [];
 let editingTransactionId = null;
 
 // FUNCTIONS
@@ -17,24 +21,46 @@ const displayTransactions = (transactions) => {
   // Clear existing transactions
   transactionList.innerHTML = "";
 
+  // Show message when no transactions are available
+  if (transactions.length === 0) {
+    transactionList.innerHTML =
+      "<p class='empty-state'>No transactions found.</p>";
+    return;
+  }
+
   // Display each transaction
   transactions.forEach((transaction) => {
     transactionList.innerHTML += `
-            <div>
+        <div class="transaction-item">
+
+            <div class="transaction-info">
                 <h3>${transaction.title}</h3>
-                <p>Amount: ₹${transaction.amount}</p>
-                <p>Type: ${transaction.type}</p>
-                <p>Category: ${transaction.category}</p>
-                <p>Date: ${transaction.date}</p>
+                <p>${transaction.category}</p>
+                <span>${transaction.date}</span>
             </div>
-            <button class="edit-btn" data-id="${transaction.id}">
-             Edit
-            </button>
-            <button class="delete-btn" data-id="${transaction.id}">
-                Delete
-            </button>
-            <hr>
-        `;
+
+            <div class="transaction-details">
+                <p class="transaction-type ${transaction.type}">
+                    ${transaction.type}
+                </p>
+
+                <h3 class="transaction-amount ${transaction.type}">
+                    ${transaction.type === "expense" ? "-" : "+"}₹${transaction.amount}
+                </h3>
+            </div>
+
+            <div class="transaction-actions">
+                <button class="edit-btn" data-id="${transaction.id}">
+                    Edit
+                </button>
+
+                <button class="delete-btn" data-id="${transaction.id}">
+                    Delete
+                </button>
+            </div>
+
+        </div>
+    `;
   });
 };
 
@@ -57,6 +83,90 @@ const updateSummary = (transactions) => {
   document.getElementById("totalIncome").textContent = `₹${totalIncome}`;
   document.getElementById("totalExpenses").textContent = `₹${totalExpenses}`;
   document.getElementById("totalBalance").textContent = `₹${totalBalance}`;
+};
+
+// Prepare expense data for chart
+
+const getExpenseData = () => {
+  // Get only expense transactions
+  const expenses = transactions.filter((transaction) => {
+    return transaction.type === "expense";
+  });
+
+  // Calculate total expenses for each category
+  const categoryTotals = expenses.reduce((totals, transaction) => {
+    // Add the amount to its category
+    totals[transaction.category] =
+      (totals[transaction.category] || 0) + transaction.amount;
+
+    return totals;
+  }, {});
+
+  // Return the calculated category totals
+  return categoryTotals;
+};
+
+// Create Expense Chart
+const createExpenseChart = () => {
+  // Get expense totals by category
+  const expenseData = getExpenseData();
+
+  // Extract category names
+  const categories = Object.keys(expenseData);
+
+  // Extract category amounts
+  const amounts = Object.values(expenseData);
+
+  // Create doughnut chart
+  expenseChart = new window.Chart(document.getElementById("expenseChart"), {
+    type: "doughnut",
+
+    data: {
+      labels: categories,
+
+      datasets: [
+        {
+          label: "Expenses",
+          data: amounts,
+        },
+      ],
+    },
+
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        title: {
+          display: true,
+          text: "Expenses by Category",
+          font: {
+            size: 18,
+          },
+        },
+        legend: {
+          display: true,
+          position: "bottom",
+        },
+      },
+    },
+  });
+};
+
+// Update Expense Chart
+const updateExpenseChart = () => {
+  // Get updated expense data
+  const expenseData = getExpenseData();
+
+  const categories = Object.keys(expenseData);
+  const amounts = Object.values(expenseData);
+
+  // Update existing chart
+  if (expenseChart) {
+    expenseChart.data.labels = categories;
+    expenseChart.data.datasets[0].data = amounts;
+
+    expenseChart.update();
+  }
 };
 
 // Add a new transaction
@@ -85,6 +195,7 @@ const handleAddTransaction = async (event) => {
   // Refresh transaction list and dashboard
   displayTransactions(updatedTransactions);
   updateSummary(updatedTransactions);
+  updateExpenseChart();
 };
 
 // Handle edit modal and pre populate the transaction details
@@ -135,6 +246,7 @@ const handleUpdateTransaction = async (event) => {
 
   displayTransactions(updatedTransactions);
   updateSummary(updatedTransactions);
+  updateExpenseChart();
 };
 
 // Delete a transaction
@@ -153,6 +265,7 @@ const handleDeleteTransaction = async (event) => {
     // refresh the ui
     displayTransactions(updatedTransactions);
     updateSummary(updatedTransactions);
+    updateExpenseChart();
   }
 };
 
@@ -163,11 +276,76 @@ const closeEditModal = () => {
   editingTransactionId = null;
 };
 
+// Search, Filter and Sort Transactions
+const applyFilters = () => {
+  // Get search input
+  const searchTerm = document.getElementById("search").value.toLowerCase();
+
+  // Get selected transaction type
+  const selectedType = document.getElementById("filterType").value;
+
+  // Get selected sorting option
+  const sortBy = document.getElementById("sortBy").value;
+
+  // Filter transactions based on search and type
+  let filteredTransactions = transactions.filter((transaction) => {
+    // Search by transaction title or category
+    const matchesSearch =
+      transaction.title.toLowerCase().includes(searchTerm) ||
+      transaction.category.toLowerCase().includes(searchTerm);
+
+    // Check if type matches selected filter
+    const matchesType =
+      selectedType === "all" || transaction.type === selectedType;
+
+    // Return transactions matching both conditions
+    return matchesSearch && matchesType;
+  });
+
+  // Sort filtered transactions based on selected option
+  filteredTransactions.sort((a, b) => {
+    // Newest transaction first
+    if (sortBy === "newest") {
+      return new Date(b.date) - new Date(a.date);
+    }
+
+    // Oldest transaction first
+    if (sortBy === "oldest") {
+      return new Date(a.date) - new Date(b.date);
+    }
+
+    // Highest amount first
+    if (sortBy === "highToLow") {
+      return b.amount - a.amount;
+    }
+
+    // Lowest amount first
+    if (sortBy === "lowToHigh") {
+      return a.amount - b.amount;
+    }
+  });
+
+  // Display final filtered and sorted transactions
+  displayTransactions(filteredTransactions);
+};
+
+// ---------------------------
 // INITIAL APPLICATION LOADING
-// Fetch and display all existing transactions
-const transactions = await getTransactions();
+// ---------------------------
+
+// Load transactions
+transactions = await getTransactions();
+
+// Display transactions and dashboard summary
 displayTransactions(transactions);
 updateSummary(transactions);
+
+// Create expense chart
+createExpenseChart();
+
+// ------------------
+// EVENT LISTENERS
+// ------------------
 
 // Event listener to handle submit event for addition of new transaction
 document
@@ -191,3 +369,12 @@ document
 
 // event listener on cancel btn in edit modal
 document.getElementById("closeModal").addEventListener("click", closeEditModal);
+
+// Apply search whenever the user types
+document.getElementById("search").addEventListener("input", applyFilters);
+
+// Apply filter whenever the user changes the dropdown
+document.getElementById("filterType").addEventListener("change", applyFilters);
+
+// Apply sorting whenever the user changes the dropdown
+document.getElementById("sortBy").addEventListener("change", applyFilters);
