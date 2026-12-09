@@ -17,5 +17,7 @@ A simple expense tracker built with HTML, CSS, and JavaScript.
 - Chart.js
 
 ## Run Locally
+```bash
 npm install
 npm run server
+```
