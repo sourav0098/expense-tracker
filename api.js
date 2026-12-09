@@ -17,6 +17,23 @@ export const getTransactions = async () => {
   }
 };
 
+export const getTransactionById = async (id) => {
+  try {
+    const response = await fetch(API.TRANSACTION_BY_ID(id));
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch transaction");
+    }
+
+    const data = await response.json();
+
+    return data;
+  } catch (error) {
+    console.log("API Error:", error);
+    throw error;
+  }
+};
+
 export const addTransaction = async (transaction) => {
   try {
     const response = await fetch(API.TRANSACTIONS, {

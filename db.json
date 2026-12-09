@@ -3,7 +3,7 @@
     {
       "id": "1",
       "title": "Groceries",
-      "amount": 1200,
+      "amount": 1400,
       "type": "expense",
       "category": "Food",
       "date": "2026-12-09"
@@ -15,14 +15,6 @@
       "type": "income",
       "category": "Salary",
       "date": "2026-12-01"
-    },
-    {
-      "title": "Dinner",
-      "amount": 600,
-      "type": "expense",
-      "category": "Food",
-      "date": "2026-12-08",
-      "id": "W4a4K8TCIg8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

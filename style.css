@@ -9,6 +9,10 @@
     box-sizing: border-box;
 }
 
+/* =========================
+   2. CSS Variables
+========================= */
+
 :root {
     --primary: #2563eb;
     --background: #f1f5f9;
@@ -20,101 +24,15 @@
     --expense: #dc2626;
 }
 
+/* =========================
+   3. General Styles
+========================= */
+
 body {
     font-family: Arial, sans-serif;
     background: var(--background);
     color: var(--text);
     line-height: 1.6;
-}
-
-/* =========================
-   2. Header
-========================= */
-
-header {
-    background: var(--white);
-    padding: 24px 8%;
-    border-bottom: 1px solid var(--border);
-}
-
-header h1 {
-    font-size: 26px;
-    color: var(--primary);
-}
-
-header p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* =========================
-   3. Main Layout
-========================= */
-
-main {
-    max-width: 1200px;
-    margin: 35px auto;
-    padding: 0 24px;
-}
-
-section {
-    margin-bottom: 35px;
-}
-
-section h2 {
-    font-size: 20px;
-    margin-bottom: 18px;
-}
-
-/* =========================
-   4. Dashboard Cards
-========================= */
-
-.summary-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.card {
-    background: var(--white);
-    padding: 24px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-}
-
-.card h3 {
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.card p {
-    font-size: 26px;
-    font-weight: 700;
-    margin-top: 8px;
-}
-
-#totalIncome {
-    color: var(--income);
-}
-
-#totalExpenses {
-    color: var(--expense);
-}
-
-/* =========================
-   5. Form
-========================= */
-
-#transactionForm {
-    background: var(--white);
-    padding: 24px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
 }
 
 input,
@@ -153,7 +71,97 @@ button:hover {
 }
 
 /* =========================
-   6. Transaction Controls
+   4. Header
+========================= */
+
+header {
+    background: var(--white);
+    padding: 24px 8%;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    font-size: 26px;
+    color: var(--primary);
+}
+
+header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================
+   5. Main Layout
+========================= */
+
+main {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 24px;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+section h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+/* =========================
+   6. Dashboard Cards
+========================= */
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--white);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.card h3 {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.card p {
+    font-size: 26px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+#totalIncome {
+    color: var(--income);
+}
+
+#totalExpenses {
+    color: var(--expense);
+}
+
+/* =========================
+   7. Transaction Form
+========================= */
+
+#transactionForm {
+    background: var(--white);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+/* =========================
+   8. Transaction List
 ========================= */
 
 .transaction-controls {
@@ -172,7 +180,7 @@ button:hover {
 }
 
 /* =========================
-   7. Analytics
+   9. Analytics
 ========================= */
 
 #analytics {
@@ -187,12 +195,67 @@ button:hover {
 }
 
 /* =========================
-   8. Responsive Design
+   10. Edit Transaction Modal
+========================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.5);
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--white);
+    width: 100%;
+    max-width: 500px;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+#editForm {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+#editForm button {
+    width: 100%;
+}
+
+#closeModal {
+    background: #e2e8f0;
+    color: var(--text);
+}
+
+#closeModal:hover {
+    background: #cbd5e1;
+}
+
+/* =========================
+   11. Responsive Design
 ========================= */
 
 @media (max-width: 700px) {
+
     header {
         padding: 20px 24px;
+    }
+
+    main {
+        margin: 24px auto;
+        padding: 0 16px;
     }
 
     .summary-cards {
@@ -205,10 +268,5 @@ button:hover {
 
     .transaction-controls {
         grid-template-columns: 1fr;
-    }
-
-    main {
-        margin: 24px auto;
-        padding: 0 16px;
     }
 }

@@ -1,5 +1,13 @@
 // Import endpoints from our api
-import { getTransactions, addTransaction, deleteTransaction } from "./api.js";
+import {
+  getTransactions,
+  getTransactionById,
+  addTransaction,
+  updateTransaction,
+  deleteTransaction,
+} from "./api.js";
+
+let editingTransactionId = null;
 
 // FUNCTIONS
 // Display all the transactions
@@ -19,6 +27,9 @@ const displayTransactions = (transactions) => {
                 <p>Category: ${transaction.category}</p>
                 <p>Date: ${transaction.date}</p>
             </div>
+            <button class="edit-btn" data-id="${transaction.id}">
+             Edit
+            </button>
             <button class="delete-btn" data-id="${transaction.id}">
                 Delete
             </button>
@@ -76,6 +87,56 @@ const handleAddTransaction = async (event) => {
   updateSummary(updatedTransactions);
 };
 
+// Handle edit modal and pre populate the transaction details
+const handleEditTransaction = async (event) => {
+  // Check if clicked element is edit btn
+  if (event.target.classList.contains("edit-btn")) {
+    // get id from btn
+    const id = event.target.dataset.id;
+    const transaction = await getTransactionById(id);
+    console.log(transaction.title);
+
+    // Populate modal fields
+    document.getElementById("editTitle").value = transaction.title;
+    document.getElementById("editAmount").value = transaction.amount;
+    document.getElementById("editType").value = transaction.type;
+    document.getElementById("editCategory").value = transaction.category;
+    document.getElementById("editDate").value = transaction.date;
+
+    // Store transaction ID for updating later
+    editingTransactionId = id;
+
+    // Open modal
+    document.getElementById("editModal").style.display = "flex";
+  }
+};
+
+// update a transaction after submiting edit modal form
+const handleUpdateTransaction = async (event) => {
+  event.preventDefault();
+
+  const updatedTransaction = {
+    id: editingTransactionId,
+    title: document.getElementById("editTitle").value,
+    amount: Number(document.getElementById("editAmount").value),
+    type: document.getElementById("editType").value,
+    category: document.getElementById("editCategory").value,
+    date: document.getElementById("editDate").value,
+  };
+
+  await updateTransaction(editingTransactionId, updatedTransaction);
+
+  document.getElementById("editModal").style.display = "none";
+  document.getElementById("editForm").reset();
+
+  editingTransactionId = null;
+
+  const updatedTransactions = await getTransactions();
+
+  displayTransactions(updatedTransactions);
+  updateSummary(updatedTransactions);
+};
+
 // Delete a transaction
 const handleDeleteTransaction = async (event) => {
   // Check if clicked element is delete button
@@ -95,6 +156,13 @@ const handleDeleteTransaction = async (event) => {
   }
 };
 
+// close edit modal
+const closeEditModal = () => {
+  document.getElementById("editModal").style.display = "none";
+  document.getElementById("editForm").reset();
+  editingTransactionId = null;
+};
+
 // INITIAL APPLICATION LOADING
 // Fetch and display all existing transactions
 const transactions = await getTransactions();
@@ -110,3 +178,16 @@ document
 document
   .getElementById("transactionList")
   .addEventListener("click", handleDeleteTransaction);
+
+// click event listener on edit btn
+document
+  .getElementById("transactionList")
+  .addEventListener("click", handleEditTransaction);
+
+// event listener to handle update of transaction in edit modal
+document
+  .getElementById("editForm")
+  .addEventListener("submit", handleUpdateTransaction);
+
+// event listener on cancel btn in edit modal
+document.getElementById("closeModal").addEventListener("click", closeEditModal);
